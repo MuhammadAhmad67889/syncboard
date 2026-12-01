@@ -162,6 +162,7 @@ import {
 import {
   distanceBetween,
   midpointOf,
+  pinchStartFor,
   pinchView,
   type PinchStart,
 } from "./pinch";
@@ -373,7 +374,7 @@ const paperKeyClass =
 const paperKeyIdleClass =
   "border-rule bg-paper text-ink hover:bg-paper-3 disabled:bg-paper-3 disabled:text-muted";
 
-const headerButtonClass = `${paperKeyClass} ${paperKeyIdleClass} justify-center min-h-[34px] px-sm py-2xs text-sm max-phone:min-h-11 max-phone:px-xs max-phone:text-xs`;
+const headerButtonClass = `${paperKeyClass} ${paperKeyIdleClass} justify-center min-h-[34px] px-sm py-2xs text-sm max-phone:min-h-11 max-phone:min-w-11 max-phone:px-xs max-phone:text-xs`;
 
 // Share is the header's one primary action: the filled accent
 // key instead of a paper key.
@@ -453,7 +454,7 @@ const colorPickerClass =
   "grid grid-cols-[repeat(3,auto)] justify-start items-center gap-xs max-phone:flex max-phone:flex-nowrap max-phone:flex-none";
 
 const colorDotClass =
-  "size-lg p-0 border border-[color-mix(in_oklab,var(--color-ink)_20%,transparent)] rounded-full cursor-pointer focus-visible:outline-offset-4 max-phone:size-8 max-phone:flex-none max-phone:snap-start";
+  "size-lg p-0 border border-[color-mix(in_oklab,var(--color-ink)_20%,transparent)] rounded-full cursor-pointer focus-visible:outline-offset-4 max-phone:size-10 max-phone:flex-none max-phone:snap-start";
 
 const colorDotActiveClass = `${colorDotClass} outline-2 outline-solid outline-accent outline-offset-2`;
 
@@ -523,7 +524,7 @@ const panelBackdropClass =
 // paper key with the chevron. On a phone it is a 44px touch
 // target.
 const panelToggleClass =
-  "inline-flex items-center justify-center min-w-9 min-h-9 p-0 border border-rule rounded-input bg-paper text-ink text-md leading-none cursor-pointer [transition:background-color_var(--dur-short)_var(--ease-out),transform_var(--dur-micro)_var(--ease-out)] hover:bg-paper-3 active:translate-y-px max-phone:min-h-11";
+  "inline-flex items-center justify-center min-w-9 min-h-9 p-0 border border-rule rounded-input bg-paper text-ink text-md leading-none cursor-pointer [transition:background-color_var(--dur-short)_var(--ease-out),transform_var(--dur-micro)_var(--ease-out)] hover:bg-paper-3 active:translate-y-px max-phone:min-w-11 max-phone:min-h-11";
 
 // The panel head row: the title and the toggle. The comments
 // and snapshots heads carry a hairline under them; collapsed,
@@ -579,7 +580,7 @@ const boardTabDeleteActiveClass =
 const boardRenameFormClass = "flex items-center gap-xs flex-1 min-w-0 p-xs";
 
 const boardRenameInputClass =
-  "flex-1 min-w-0 min-h-7 px-xs py-0 border-0 rounded-pill bg-transparent text-ink font-semibold outline-2 outline-solid outline-transparent focus-visible:outline-focus";
+  "flex-1 min-w-0 min-h-7 px-xs py-0 border-0 rounded-pill bg-transparent text-ink font-semibold outline-2 outline-solid outline-transparent focus-visible:outline-focus max-phone:min-h-10";
 
 const boardRenameSaveClass =
   "min-h-9 px-md py-xs border border-accent rounded-input bg-transparent text-ink font-semibold whitespace-nowrap cursor-pointer [transition:background-color_var(--dur-short)_var(--ease-out),transform_var(--dur-micro)_var(--ease-out)] disabled:border-rule disabled:bg-paper-3 disabled:text-muted disabled:cursor-not-allowed disabled:opacity-55";
@@ -629,7 +630,7 @@ const commentTextareaClass =
   "min-h-[72px] px-sm py-xs border border-muted rounded-input bg-paper text-ink text-sm leading-[1.4] resize-y outline-2 outline-solid outline-transparent -outline-offset-2 focus-visible:border-ink-2 focus-visible:outline-focus";
 
 const snapshotNameInputClass =
-  "min-h-8 px-sm py-xs border border-muted rounded-input bg-paper text-ink text-sm outline-2 outline-solid outline-transparent -outline-offset-2 focus-visible:border-ink-2 focus-visible:outline-focus";
+  "min-h-8 px-sm py-xs border border-muted rounded-input bg-paper text-ink text-sm outline-2 outline-solid outline-transparent -outline-offset-2 focus-visible:border-ink-2 focus-visible:outline-focus max-phone:min-h-11";
 
 const panelActionsClass = "flex gap-xs";
 
@@ -639,7 +640,7 @@ const panelActionsClass = "flex gap-xs";
 // disabled key changes in four channels at once — fill, ink,
 // cursor, opacity — like every other disabled button.
 const panelPillButtonClass =
-  "min-h-8 px-xs py-2xs border border-rule rounded-pill bg-paper text-ink-2 text-sm font-semibold cursor-pointer [transition:background-color_var(--dur-short)_var(--ease-out)] hover:bg-paper-3 disabled:text-muted disabled:cursor-not-allowed disabled:opacity-55";
+  "min-h-8 px-xs py-2xs border border-rule rounded-pill bg-paper text-ink-2 text-sm font-semibold cursor-pointer [transition:background-color_var(--dur-short)_var(--ease-out)] hover:bg-paper-3 disabled:text-muted disabled:cursor-not-allowed disabled:opacity-55 max-phone:min-h-11";
 
 // The thread and snapshot lists are plain lists — the rows
 // carry the look.
@@ -704,7 +705,7 @@ const boardNoticeClass =
   "m-0 px-md py-xs border-b border-rule bg-paper-3 text-ink-2 text-sm font-semibold animate-board-notice-in max-phone:px-sm max-phone:py-2xs";
 
 const boardNoticeButtonClass =
-  "ml-xs px-xs py-3xs border border-rule rounded-input bg-paper text-ink-2 font-semibold cursor-pointer hover:bg-paper-2";
+  "ml-xs px-xs py-3xs border border-rule rounded-input bg-paper text-ink-2 font-semibold cursor-pointer hover:bg-paper-2 max-phone:min-h-11";
 
 // The vote count badge on an item, half outside its top-right
 // corner like a badge. It never takes clicks, so voting on a
@@ -795,7 +796,7 @@ const frameClass = "absolute bg-paper rounded-input cursor-grab touch-none activ
 // so the dark on-note text stays readable in every theme —
 // the Dark theme's near-white ink would vanish on the pastel.
 const frameTitleClass =
-  "absolute px-xs py-2xs border-0 rounded-pill outline-0 text-on-note font-outlier text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-1";
+  "absolute px-xs py-2xs border-0 rounded-pill outline-0 text-on-note font-outlier text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-1 max-phone:min-h-10";
 
 // One overlay SVG for every connector, between the frames and
 // the items. It never blocks clicks on empty board — only the
@@ -2732,17 +2733,15 @@ function Board({
   // Starts a pinch from the two fingers on the board, cancelling
   // whatever gesture the first finger was doing.
   function startPinch(): void {
-    const pointers = [...boardPointersRef.current.values()];
-    if (pointers.length < 2) return;
-    const mid = midpointOf(pointers[0], pointers[1]);
-    pinchRef.current = {
+    const started = pinchStartFor(
+      [...boardPointersRef.current.values()],
+      pinchRef.current,
       zoom,
-      panX: pan.x,
-      panY: pan.y,
-      midX: mid.x,
-      midY: mid.y,
-      distance: distanceBetween(pointers[0], pointers[1]),
-    };
+      pan.x,
+      pan.y,
+    );
+    if (!started) return;
+    pinchRef.current = started;
     cancelBoardGesture();
   }
 
@@ -5204,7 +5203,7 @@ function Board({
       </header>
       {presentIndex !== null && slides.length > 0 && (
         <div className={barClass} role="group" aria-label="Present mode">
-          <span className="font-bold text-ink max-phone:min-w-0 max-phone:truncate">
+          <span className="font-bold text-ink max-phone:flex-none max-phone:max-w-[50vw] max-phone:truncate">
             {slides[Math.min(presentIndex, slides.length - 1)].title}
           </span>
           <span className="font-semibold text-ink-2 tabular-nums max-phone:flex-none">
@@ -5420,7 +5419,7 @@ function Board({
           ))}
           <button
             type="button"
-            className="px-sm py-3xs border border-rule rounded-card bg-paper text-ink-2 font-semibold cursor-pointer hover:bg-accent-soft max-phone:flex-none max-phone:min-h-10"
+            className="px-sm py-3xs border border-rule rounded-card bg-paper text-ink-2 font-semibold cursor-pointer hover:bg-accent-soft max-phone:flex-none max-phone:min-h-10 max-phone:min-w-11"
             onClick={() => setTemplatesOpen(false)}
             aria-label="Close templates"
             title="Close templates"
@@ -5752,8 +5751,17 @@ function Board({
             moveTextDrag(event);
           }}
           onPointerLeave={clearCursor}
-          onPointerDown={(event) => {
+          onPointerDownCapture={(event) => {
+            // Track fingers in the capture phase, before the
+            // pointer reaches the note or button under it: the
+            // second finger must start a pinch before a tap
+            // action on that item can fire. Without this, a
+            // second finger landing on a note with the Vote or
+            // Connector tool drops a vote or arms a connector
+            // instead of zooming.
             trackBoardPointerDown(event);
+          }}
+          onPointerDown={(event) => {
             // A pinch is in progress: no other gesture starts,
             // and any drag a child handler just started is
             // cancelled at once.

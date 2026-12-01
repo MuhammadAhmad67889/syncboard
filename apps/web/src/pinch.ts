@@ -32,6 +32,30 @@ export function midpointOf(a: ShapePoint, b: ShapePoint): ShapePoint {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
+// The pinch a fresh pointerdown starts, if any. A pinch starts
+// the moment a second finger lands — not when it moves — so the
+// board has to ask this on pointerdown, before any tap action
+// runs. One finger, or a pinch already in progress, starts
+// nothing.
+export function pinchStartFor(
+  pointers: ShapePoint[],
+  current: PinchStart | null,
+  zoom: number,
+  panX: number,
+  panY: number,
+): PinchStart | null {
+  if (current !== null || pointers.length !== 2) return null;
+  const mid = midpointOf(pointers[0], pointers[1]);
+  return {
+    zoom,
+    panX,
+    panY,
+    midX: mid.x,
+    midY: mid.y,
+    distance: distanceBetween(pointers[0], pointers[1]),
+  };
+}
+
 // The view for a pinch in progress. The zoom follows the change
 // in finger distance, clamped to the board's zoom limits, and the
 // pan moves so the board point under the starting midpoint stays
