@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   distanceBetween,
   midpointOf,
+  pinchStartFor,
   pinchView,
   type PinchStart,
 } from "./pinch";
@@ -21,6 +22,72 @@ describe("midpointOf", () => {
     expect(
       midpointOf({ x: 100, y: 100 }, { x: 200, y: 300 }),
     ).toEqual({ x: 150, y: 200 });
+  });
+});
+
+describe("pinchStartFor", () => {
+  it("starts a pinch when the second finger lands", () => {
+    const started = pinchStartFor(
+      [
+        { x: 100, y: 100 },
+        { x: 200, y: 100 },
+      ],
+      null,
+      1,
+      0,
+      0,
+    );
+    expect(started).toEqual({
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      midX: 150,
+      midY: 100,
+      distance: 100,
+    });
+  });
+
+  it("starts nothing with one finger", () => {
+    expect(pinchStartFor([{ x: 100, y: 100 }], null, 1, 0, 0)).toBeNull();
+  });
+
+  it("starts nothing when a pinch is already in progress", () => {
+    const current: PinchStart = {
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      midX: 150,
+      midY: 100,
+      distance: 100,
+    };
+    expect(
+      pinchStartFor(
+        [
+          { x: 100, y: 100 },
+          { x: 200, y: 100 },
+        ],
+        current,
+        1,
+        0,
+        0,
+      ),
+    ).toBeNull();
+  });
+
+  it("keeps the current zoom and pan in the pinch start", () => {
+    const started = pinchStartFor(
+      [
+        { x: 100, y: 100 },
+        { x: 200, y: 100 },
+      ],
+      null,
+      2,
+      50,
+      -30,
+    );
+    expect(started?.zoom).toBe(2);
+    expect(started?.panX).toBe(50);
+    expect(started?.panY).toBe(-30);
   });
 });
 
